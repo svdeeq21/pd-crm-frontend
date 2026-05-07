@@ -1,0 +1,123 @@
+/* ============================================================
+   Praise Dynasty Real Estate — CRM Dashboard
+   Brand values sourced directly from praisedynastyrealty.com:
+     Font:       Outfit, sans-serif
+     Body BG:    #F9FAFB  (rgb 249,250,251)
+     Body Text:  #000000
+     H1 Color:   #FFFFFF (on dark sections)
+     Accent:     #0B1B3D (rgb 11,27,61) — deep navy
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Exact brand colours ── */
+  --navy:          #0B1B3D;   /* Primary accent — rgb(11,27,61) */
+  --navy-mid:      #143064;   /* Buttons hover */
+  --navy-light:    #1E428A;   /* Active states */
+  --navy-pale:     #EEF2FA;   /* Light navy tint for backgrounds */
+  --navy-border:   #C9D5EF;   /* Navy-tinted border */
+
+  /* ── Backgrounds ── */
+  --bg:            #F9FAFB;   /* Exact body bg — rgb(249,250,251) */
+  --surface:       #FFFFFF;   /* Cards, panels */
+  --surface-2:     #F3F4F6;   /* Subtle inset, alternate rows */
+  --surface-3:     #E9ECF1;   /* Deeper inset */
+
+  /* ── Borders ── */
+  --border:        #E5E7EB;   /* Standard border */
+  --border-2:      #D1D5DB;   /* Stronger border */
+
+  /* ── Typography ── */
+  --text-1:        #111827;   /* Primary text — near black */
+  --text-2:        #374151;   /* Secondary text */
+  --text-3:        #6B7280;   /* Muted text */
+  --text-4:        #9CA3AF;   /* Placeholder */
+  --text-white:    #FFFFFF;   /* On dark backgrounds */
+
+  /* ── Status colours ── */
+  --green:         #065F46;
+  --green-bg:      #D1FAE5;
+  --green-text:    #064E3B;
+  --red:           #991B1B;
+  --red-bg:        #FEE2E2;
+  --red-text:      #7F1D1D;
+  --amber:         #92400E;
+  --amber-bg:      #FEF3C7;
+  --amber-text:    #78350F;
+  --blue:          #1E3A8A;
+  --blue-bg:       #DBEAFE;
+  --blue-text:     #1E40AF;
+
+  /* ── Spacing & shape ── */
+  --radius:        8px;
+  --radius-lg:     12px;
+  --radius-xl:     16px;
+
+  /* ── Shadows ── */
+  --shadow-sm:     0 1px 2px rgba(11,27,61,0.06);
+  --shadow:        0 1px 3px rgba(11,27,61,0.10), 0 1px 2px rgba(11,27,61,0.06);
+  --shadow-md:     0 4px 6px rgba(11,27,61,0.07), 0 2px 4px rgba(11,27,61,0.06);
+
+  /* ── Font ── */
+  --font:          'Outfit', sans-serif;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background:  var(--bg);
+  color:       var(--text-1);
+  font-family: var(--font);
+  font-size:   15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font);
+  font-weight: 600;
+  color:       var(--text-1);
+  line-height: 1.25;
+}
+
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--navy-mid); text-decoration: underline; }
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, select, textarea {
+  font-family: var(--font);
+  font-size: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  color: var(--text-1);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(11,27,61,0.08);
+}
+input::placeholder { color: var(--text-4); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface-2); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+
+/* ── Mobile utilities ── */
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+}
