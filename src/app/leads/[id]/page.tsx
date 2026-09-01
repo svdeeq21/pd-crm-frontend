@@ -169,6 +169,7 @@ export default function LeadDetailPage() {
             ) : messages.map(msg => {
               const isUser   = msg.sender === 'USER'
               const isSystem = msg.sender === 'SYSTEM'
+              const isAgent  = msg.sender === 'AGENT'
 
               if (isSystem) return (
                 <div key={msg.id} style={{ textAlign: 'center' }}>
@@ -183,18 +184,23 @@ export default function LeadDetailPage() {
                   {/* Avatar */}
                   <div style={{
                     width: '26px', height: '26px', borderRadius: '50%',
-                    background: isUser ? 'var(--surface-3)' : 'var(--navy)',
+                    background: isUser ? 'var(--surface-3)' : isAgent ? 'var(--green, #1a7f4e)' : 'var(--navy)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '10px', fontWeight: 700, flexShrink: 0,
                     color: isUser ? 'var(--text-2)' : '#fff',
                   }}>
-                    {isUser ? 'U' : 'AI'}
+                    {isUser ? 'U' : isAgent ? 'H' : 'AI'}
                   </div>
 
                   <div style={{ maxWidth: '75%' }}>
+                    {isAgent && (
+                      <div style={{ fontSize: '10px', color: 'var(--green, #1a7f4e)', fontWeight: 600, marginBottom: '2px', textAlign: 'right' }}>
+                        Sent manually
+                      </div>
+                    )}
                     <div style={{
-                      background: isUser ? 'var(--surface-2)' : 'var(--navy-pale)',
-                      border: `1px solid ${isUser ? 'var(--border)' : 'var(--navy-border)'}`,
+                      background: isUser ? 'var(--surface-2)' : isAgent ? 'var(--green-bg, #e6f4ec)' : 'var(--navy-pale)',
+                      border: `1px solid ${isUser ? 'var(--border)' : isAgent ? 'var(--green-border, #b8dfc9)' : 'var(--navy-border)'}`,
                       borderRadius: isUser ? '12px 12px 12px 2px' : '12px 12px 2px 12px',
                       padding: '9px 13px',
                       fontSize: '13px',
@@ -207,7 +213,7 @@ export default function LeadDetailPage() {
                     </div>
                     <div style={{ fontSize: '10px', color: 'var(--text-4)', marginTop: '3px', textAlign: isUser ? 'left' : 'right' }}>
                       {fmt(msg.timestamp)}
-                      {msg.latency_ms && !isUser && ` · ${msg.latency_ms}ms`}
+                      {msg.latency_ms && !isUser && !isAgent && ` · ${msg.latency_ms}ms`}
                     </div>
                   </div>
                 </div>

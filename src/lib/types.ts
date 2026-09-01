@@ -36,7 +36,7 @@ export interface QualificationData {
 
 export interface Message {
   id: string
-  sender: 'USER' | 'AI' | 'SYSTEM'
+  sender: 'USER' | 'AI' | 'AGENT' | 'SYSTEM'
   content: string
   message_type: string
   timestamp: string
